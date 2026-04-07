@@ -1,0 +1,167 @@
+/* ============================================================
+   COMPONENTE: Button
+   Archivo:    Button.css
+   Descripción: Estilos autocontenidos del componente Button.
+                No depende de estilos globales externos.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap');
+
+/* ── Variables del componente ── */
+.btn {
+  --btn-color-primary:   #6366f1;
+  --btn-color-secondary: #8b5cf6;
+  --btn-color-dark:      #4f46e5;
+  --btn-color-darker:    #7c3aed;
+  --btn-shadow-base:     rgba(99, 102, 241, 0.40);
+  --btn-shadow-hover:    rgba(99, 102, 241, 0.60);
+  --btn-radius:          50px;
+  --btn-padding:         0.75rem 2rem;
+  --btn-font-size:       1rem;
+  --btn-transition:      0.25s ease;
+}
+
+/* ── Base ── */
+.btn {
+  /* Layout */
+  display:         inline-flex;
+  align-items:     center;
+  gap:             0.5rem;
+
+  /* Espaciado */
+  padding:      var(--btn-padding);
+  border-radius: var(--btn-radius);
+  border:        none;
+
+  /* Tipografía */
+  font-family:    'Inter', sans-serif;
+  font-size:      var(--btn-font-size);
+  font-weight:    600;
+  letter-spacing: 0.03em;
+  white-space:    nowrap;
+
+  /* Colores por defecto (gradiente) */
+  color:      #ffffff;
+  background: linear-gradient(
+    135deg,
+    var(--btn-color-primary),
+    var(--btn-color-secondary)
+  );
+  box-shadow: 0 4px 15px var(--btn-shadow-base);
+
+  /* Interacción */
+  cursor:      pointer;
+  user-select: none;
+  outline:     none;
+  position:    relative;
+  overflow:    hidden;
+
+  /* Transición */
+  transition:
+    transform    var(--btn-transition),
+    box-shadow   var(--btn-transition),
+    background   var(--btn-transition),
+    color        var(--btn-transition),
+    border-color var(--btn-transition);
+}
+
+/* ── Partes internas ── */
+.btn__icon {
+  font-size:   1.1em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.btn__label {
+  line-height: 1;
+}
+
+/* ── Estados: hover / active ── */
+.btn:hover {
+  background: linear-gradient(
+    135deg,
+    var(--btn-color-dark),
+    var(--btn-color-darker)
+  );
+  box-shadow: 0 8px 25px var(--btn-shadow-hover);
+  transform:  translateY(-2px);
+}
+
+.btn:active {
+  transform:  translateY(0);
+  box-shadow: 0 3px 10px var(--btn-shadow-base);
+}
+
+/* ── Estado: focus (accesibilidad) ── */
+.btn:focus-visible {
+  outline:        3px solid var(--btn-color-primary);
+  outline-offset: 3px;
+}
+
+/* ── Estado: disabled ── */
+.btn:disabled {
+  opacity:    0.45;
+  cursor:     not-allowed;
+  box-shadow: none;
+  transform:  none;
+  background: #94a3b8;
+}
+
+/* ── Variante: outline ── */
+.btn.btn--outline {
+  background:   transparent;
+  color:        var(--btn-color-primary);
+  border:       2px solid var(--btn-color-primary);
+  box-shadow:   none;
+}
+
+.btn.btn--outline:hover {
+  background:  var(--btn-color-primary);
+  color:       #ffffff;
+  box-shadow:  0 6px 20px var(--btn-shadow-base);
+  border-color: var(--btn-color-primary);
+}
+
+/* ── Variante: ghost ── */
+.btn.btn--ghost {
+  background: rgba(99, 102, 241, 0.10);
+  color:      var(--btn-color-primary);
+  box-shadow: none;
+  border:     none;
+}
+
+.btn.btn--ghost:hover {
+  background: rgba(99, 102, 241, 0.20);
+  box-shadow: none;
+  transform:  translateY(-2px);
+}
+
+/* ── Variante: shimmer ── */
+.btn.btn--shimmer::after {
+  content:    '';
+  position:   absolute;
+  top:        -50%;
+  left:       -65%;
+  width:      45%;
+  height:     200%;
+  background: rgba(255, 255, 255, 0.28);
+  transform:  skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn.btn--shimmer:hover::after {
+  left: 130%;
+}
+
+/* ── Demo wrapper (solo para la demo, no es parte del componente) ── */
+.demo-wrapper {
+  min-height:      100vh;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-wrap:       wrap;
+  gap:             1.25rem;
+  background:      #0f172a;
+  padding:         2rem;
+}

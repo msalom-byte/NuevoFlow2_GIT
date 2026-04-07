@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Button Component</title>
+  <link rel="stylesheet" href="Button.css" />
+</head>
+<body>
+
+  <!-- ==============================
+       COMPONENTE: Button
+       Uso: añade la clase variante deseada
+       Variantes: btn--outline | btn--ghost | btn--shimmer
+  ================================ -->
+
+  <div class="demo-wrapper">
+
+    <!-- Variante por defecto (gradiente) -->
+    <button class="btn" id="btn-primary">
+      <span class="btn__icon">✨</span>
+      <span class="btn__label">Primario</span>
+    </button>
+
+    <!-- Variante outline -->
+    <button class="btn btn--outline" id="btn-outline">
+      <span class="btn__icon">🔷</span>
+      <span class="btn__label">Outline</span>
+    </button>
+
+    <!-- Variante ghost -->
+    <button class="btn btn--ghost" id="btn-ghost">
+      <span class="btn__icon">👻</span>
+      <span class="btn__label">Ghost</span>
+    </button>
+
+    <!-- Variante shimmer -->
+    <button class="btn btn--shimmer" id="btn-shimmer">
+      <span class="btn__icon">⚡</span>
+      <span class="btn__label">Shimmer</span>
+    </button>
+
+    <!-- Estado deshabilitado -->
+    <button class="btn" id="btn-disabled" disabled>
+      <span class="btn__label">Deshabilitado</span>
+    </button>
+
+  </div>
+
+</body>
+</html>
